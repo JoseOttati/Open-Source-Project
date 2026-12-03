@@ -156,7 +156,7 @@ export class AccountService {
     rejectionRequest: AccountVerificationRequestRejectionRequest,
   ): Observable<AccountVerificationRequest> {
     const paramMap: Record<string, string> = {
-      id: queryParams.id,
+      [QueryParamKeys.ACCOUNT_VERIFICATION_REQUEST_ID]: queryParams.id,
     };
     return this.httpRequestService.post(
       ResourceEndpoints.ACCOUNT_VERIFICATION_REQUEST_REJECT,

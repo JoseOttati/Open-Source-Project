@@ -162,7 +162,7 @@ export class FeedbackSessionsService {
   ): Observable<DeadlineExtensions> {
     const paramMap: Record<string, string> = {
       [QueryParamKeys.FEEDBACK_SESSION_ID]: feedbackSessionId,
-      notifydeadlines: String(isNotifyDeadlines),
+      [QueryParamKeys.NOTIFY_ABOUT_DEADLINES]: String(isNotifyDeadlines),
     };
     return this.httpRequestService.put(ResourceEndpoints.SESSION_DEADLINE_EXTENSIONS, paramMap, request);
   }
@@ -193,13 +193,13 @@ export class FeedbackSessionsService {
     let paramMap: Record<string, string>;
     if (courseId) {
       paramMap = {
-        entitytype: 'instructor',
+        [QueryParamKeys.ENTITY_TYPE]: 'instructor',
         [QueryParamKeys.COURSE_ID]: courseId,
       };
     } else {
       paramMap = {
-        entitytype: 'instructor',
-        isinrecyclebin: 'false',
+        [QueryParamKeys.ENTITY_TYPE]: 'instructor',
+        [QueryParamKeys.IS_IN_RECYCLE_BIN]: 'false',
       };
     }
 
@@ -211,8 +211,8 @@ export class FeedbackSessionsService {
    */
   getFeedbackSessionsInRecycleBinForInstructor(): Observable<FeedbackSessions> {
     const paramMap: Record<string, string> = {
-      entitytype: 'instructor',
-      isinrecyclebin: 'true',
+      [QueryParamKeys.ENTITY_TYPE]: 'instructor',
+      [QueryParamKeys.IS_IN_RECYCLE_BIN]: 'true',
     };
 
     return this.httpRequestService.get(ResourceEndpoints.SESSIONS, paramMap);
@@ -234,7 +234,7 @@ export class FeedbackSessionsService {
    */
   hasResponsesForQuestion(questionId: string): Observable<HasResponses> {
     const paramMap: Record<string, string> = {
-      entitytype: 'instructor',
+      [QueryParamKeys.ENTITY_TYPE]: 'instructor',
       [QueryParamKeys.FEEDBACK_QUESTION_ID]: questionId,
     };
     return this.httpRequestService.get(ResourceEndpoints.HAS_RESPONSES, paramMap);
@@ -248,7 +248,7 @@ export class FeedbackSessionsService {
     entityType: 'student' | 'instructor',
   ): Observable<HasResponses> {
     const paramMap: Record<string, string> = {
-      entitytype: entityType,
+      [QueryParamKeys.ENTITY_TYPE]: entityType,
       [QueryParamKeys.COURSE_ID]: courseId,
     };
 
