@@ -1,6 +1,11 @@
 # TEAMMATES
 
-> **This is a fork of [TEAMMATES](https://github.com/TEAMMATES/teammates), maintained by Jose Ottati, Sam Stewart and Mazen Malas for COMP 312 at Loyola University Chicago.** The original project reached end of service in October 2026. We are continuing work on issue #14360 here. TEAMMATES is licensed under GPLv2, and this fork keeps that license.
+> **This is a fork of [TEAMMATES](https://github.com/TEAMMATES/teammates), maintained by Jose Ottati, Sam Stewart and Mazen Malas for COMP 312 at Loyola University Chicago.** The original project reached end of service in October 2026. We forked it to finish issue [#14360](https://github.com/TEAMMATES/teammates/issues/14360), which is now complete for the front-end services. TEAMMATES is licensed under GPLv2, and this fork keeps that license.
+>
+> - [Mission statement](MISSION.md)
+> - [Code of conduct](.github/CODE_OF_CONDUCT.md)
+> - [What we changed and what is left](docs/comp312/CHANGES.md)
+> - [How to test it](docs/comp312/TESTING.md)
 
 [![GitHub Actions Build Status Component Tests](https://github.com/TEAMMATES/teammates/workflows/Component%20Tests/badge.svg)](https://github.com/TEAMMATES/teammates/actions)
 [![GitHub Actions Build Status E2E Tests](https://github.com/TEAMMATES/teammates/workflows/E2E%20Tests/badge.svg)](https://github.com/TEAMMATES/teammates/actions)
