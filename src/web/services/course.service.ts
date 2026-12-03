@@ -48,7 +48,7 @@ export class CourseService {
   getCourseAsInstructor(courseId: string): Observable<CourseView> {
     const paramMap: Record<string, string> = {
       [QueryParamKeys.COURSE_ID]: courseId,
-      entitytype: 'instructor',
+      [QueryParamKeys.ENTITY_TYPE]: 'instructor',
     };
     return this.httpRequestService.get(ResourceEndpoints.COURSE, paramMap);
   }
@@ -66,7 +66,7 @@ export class CourseService {
   getCourseAsStudent(courseId: string, key?: string): Observable<CourseView> {
     const paramMap: Record<string, string> = {
       [QueryParamKeys.COURSE_ID]: courseId,
-      entitytype: 'student',
+      [QueryParamKeys.ENTITY_TYPE]: 'student',
     };
     if (key) {
       paramMap[QueryParamKeys.KEY] = key;
@@ -187,8 +187,8 @@ export class CourseService {
    */
   createDemoCourse(queryParams: { accountVerificationRequestId: string; timezone: string }): Observable<MessageOutput> {
     const paramMap: Record<string, string> = {
-      id: queryParams.accountVerificationRequestId,
-      timezone: queryParams.timezone,
+      [QueryParamKeys.ACCOUNT_VERIFICATION_REQUEST_ID]: queryParams.accountVerificationRequestId,
+      [QueryParamKeys.TIMEZONE]: queryParams.timezone,
     };
 
     return this.httpRequestService.post(ResourceEndpoints.DEMO_COURSE, paramMap);
